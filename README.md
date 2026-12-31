@@ -27,7 +27,13 @@
         <li><a href="#features--key-highlights">Features & Key Highlights</a></li>
       </ul>
     </li>
-    <li><a href="#architecture">Architecture</a></li>
+    <li>
+      <a href="#how-it-works">How It Works</a>
+      <ul>
+        <li><a href="#from-the-answers-to-the-results">From the Answers to the Results</a></li>
+        <li><a href="#how-the-sus-score-is-calculated">How the SUS Score Is Calculated</a></li>
+      </ul>
+    </li>
     <li><a href="#lessons-learned">Lessons Learned</a></li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -109,8 +115,10 @@ The project was developed from scratch in **2024** for the *Multimedia Content P
 
 ---
 
-<!-- ARCHITECTURE -->
-## Architecture
+<!-- HOW IT WORKS -->
+## How It Works
+
+### From the Answers to the Results
 
 ```mermaid
 flowchart LR
