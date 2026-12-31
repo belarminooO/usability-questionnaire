@@ -59,9 +59,6 @@ The project was developed from scratch in **2024** for the *Multimedia Content P
   <a href="preview/questionnaire.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-> [!NOTE]
-> The questions are in Portuguese. The project was revised after the course: the SUS score, safer rendering of the answers, corrected answer values and automated tests were added.
-
 ### Built With
 
 * ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
