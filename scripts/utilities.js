@@ -1,72 +1,67 @@
-
+// Junta as respostas do questionario num objeto { chave: resposta }
 function convertLocalStorageToObject() {
-    const localStorageData = {};
-
+    const responses = {};
 
     for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        const value = localStorage.getItem(key); 
 
         try {
-            localStorageData[key] = JSON.parse(value); 
+            const data = JSON.parse(localStorage.getItem(key));
+
+            if (isResponse(data)) {
+                responses[key] = data;
+            }
         } catch (e) {
-            localStorageData[key] = value; 
+            // Chave de outra aplicacao, nao e uma resposta do questionario
         }
     }
 
-    return localStorageData; 
+    return responses;
 }
 
 
 function exportLocalStorageToJSON(filename) {
- 
-    const jsonData = JSON.stringify(convertLocalStorageToObject(), null, 2); 
+    const jsonData = JSON.stringify(convertLocalStorageToObject(), null, 2);
+    const blob = new Blob([jsonData], { type: 'application/json' });
+    const link = document.createElement('a');
 
-
-    const blob = new Blob([jsonData], { type: 'application/json' }); 
-
- 
-    const link = document.createElement('a'); 
-    link.href = URL.createObjectURL(blob); 
-    link.download = filename || 'localStorageData.json'; 
-
-
+    link.href = URL.createObjectURL(blob);
+    link.download = filename || 'questionnaire.json';
     link.click();
+    URL.revokeObjectURL(link.href);
 }
-
 
 
 function importLocalStorageFromJSON(inputElement) {
     const file = inputElement.files[0];
+
     if (!file) {
-        alert('Please select a JSON file.'); 
-        return; 
+        alert('Please select a JSON file.');
+        return;
     }
 
-    const reader = new FileReader(); 
-
+    const reader = new FileReader();
 
     reader.onload = function (event) {
+        let entries = [];
+
         try {
-            const jsonString = event.target.result; 
-            const data = JSON.parse(jsonString); 
-
-            localStorage.clear(); 
-
-            for (const key in data) {
-                const value = data[key]; 
-                if (typeof value === 'object' && value !== null) {
-          
-                    localStorage.setItem(key, JSON.stringify(value)); 
-                } else {
-                  
-                    localStorage.setItem(key, value);
-                }
-            }
-            alert('LocalStorage data restored successfully.'); 
+            entries = Object.entries(JSON.parse(event.target.result));
         } catch (error) {
-            alert('Error restoring LocalStorage data. Make sure the selected file is a valid JSON file.');
+            alert('The selected file is not a valid JSON file. Nothing was changed.');
+            return;
         }
+
+        // So depois de validar o ficheiro e que os dados atuais sao substituidos
+        if (entries.length === 0 || !entries.every(([key, data]) => isResponse(data))) {
+            alert('The selected file has no questionnaire responses. Nothing was changed.');
+            return;
+        }
+
+        Object.keys(convertLocalStorageToObject()).forEach((key) => localStorage.removeItem(key));
+        entries.forEach(([key, data]) => localStorage.setItem(key, JSON.stringify(data)));
+
+        alert(`${entries.length} responses imported successfully.`);
     };
 
     reader.readAsText(file);

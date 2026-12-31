@@ -88,3 +88,26 @@ h1 {
 .form-select{
   box-shadow: 8px 2px 8px rgba(0, 0, 0, 0.1);
 }
+
+/* Resumo dos resultados */
+.summary {
+    min-width: 200px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    background-color: #fff;
+    text-align: center;
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1);
+}
+
+.summary span {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+/* Graficos com altura fixa para nao ocuparem a pagina toda */
+.chart-section {
+    position: relative;
+    height: 360px;
+}
