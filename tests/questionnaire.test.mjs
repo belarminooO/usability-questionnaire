@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { susScore, readResponses, averageSus, countBy } = require('../TP_3/user_questionnaire/scripts/stats.js');
+const { susScore, readResponses, averageSus, countBy } = require('../scripts/stats.js');
 
 function storage(items) {
     const keys = Object.keys(items);
