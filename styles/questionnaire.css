@@ -111,3 +111,9 @@ h1 {
     position: relative;
     height: 360px;
 }
+
+
+/* opções mais visíveis no fundo branco */
+.form-check-input {
+    border-color: #6c757d;
+}
